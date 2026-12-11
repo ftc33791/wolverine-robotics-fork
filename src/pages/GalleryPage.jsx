@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
-import { BlueField, Block, Photo } from '../components/ui/Kit';
+import { BlueField, Block, SectionHead, Photo } from '../components/ui/Kit';
 import { PHOTOS } from '../photos.js';
 
 const TAGS = [['all', 'All'], ['robot', 'Robot'], ['team', 'Team'], ['build', 'Build'], ['event', 'Events'], ['outreach', 'Outreach']];
@@ -16,6 +16,13 @@ const GalleryPage = () => {
         <h1 className="v-h1 mt-6">Gallery</h1>
       </BlueField>
       <Block>
+        <SectionHead eyebrow="CURRENT SEASON" title="2026-2027 Season" />
+        <div className="mx-auto max-w-xl rounded-xl border px-6 py-12" style={{ borderColor: 'var(--rule)', background: 'rgba(4, 14, 120, 0.35)' }}>
+          <p className="v-mono v-dim">PHOTOS COMING SOON</p>
+        </div>
+      </Block>
+      <Block>
+        <SectionHead eyebrow={`${PHOTOS.length} PHOTOS · ARCHIVE`} title="2025-2026 DECODE Gallery" />
         <div className="mb-10 flex flex-wrap justify-center gap-2">
           {TAGS.map(([id, l]) => <button key={id} onClick={() => setTag(id)} className="v-chip" style={{ background: tag === id ? '#fff' : 'rgba(255,255,255,0.08)', color: tag === id ? '#060f78' : '#fff' }}>{l}</button>)}
         </div>
