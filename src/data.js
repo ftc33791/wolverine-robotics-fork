@@ -68,7 +68,7 @@ export const TEAM = {
     member('Alexander Kolev', ['Hardware'], DEFAULT_PHOTO, 2, 1, '10th'),
     member('Dylan Daigrepont', ['Hardware'], DEFAULT_PHOTO, 2, 1, '10th'),
     member('Zakariah Khaled', ['CAD', 'Hardware'], DEFAULT_PHOTO, 2, 1, '9th'),
-    member('Ayush Sharma', ['CAD', 'Hardware']),
+    member('Ayush Sharma', ['CAD', 'Hardware'], DEFAULT_PHOTO, 3, 1, '12th'),
     member('Aarav Agrawal', ['Hardware'], DEFAULT_PHOTO, 1, 1, '9th'),
     member('Akhil Yallapu', ['Hardware'], DEFAULT_PHOTO, 1, 1, '9th'),
     member('Mohan Chillara', ['CAD', 'Hardware'], DEFAULT_PHOTO, 3, 1, '11th'),
