@@ -32,7 +32,7 @@ const MemberModal = ({ member, onClose }) => {
         <div style={{ height: 260 }}><MemberPhoto member={member} /></div>
         <div className="px-8 pb-8 pt-6">
           <h2 className="v-h2" style={{ fontSize: '2rem' }}>{member.name}</h2>
-          <p className="v-mono v-dim mt-2">{member.isPast ? 'ALUMNI · ' : ''}{member.season || '2025-26 Decode'}</p>
+          <p className="v-mono v-dim mt-2">{member.isPast ? 'ALUMNI · ' : ''}{member.season || '2026–27 BIOBUZZ'}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">{member.roles.map((r) => <span key={r} className="v-chip">{r}</span>)}</div>
           {!member.isCoach && (
             <div className="mt-6 grid grid-cols-3 gap-3">
@@ -70,9 +70,10 @@ const TeamPage = ({ teamMembers, pastMembers }) => {
     <div>
       {selected && <MemberModal member={selected} onClose={() => setSelected(null)} />}
       <BlueField hero>
-        <p className="v-mono" style={{ opacity: 0.85 }}>TEAM 33791 · 2025-26 · {count} STUDENTS</p>
+        <p className="v-mono" style={{ opacity: 0.85 }}>TEAM 33791 · 2026–2027 BIOBUZZ · {count} STUDENTS</p>
         <h1 className="v-h1 mt-6">The pack</h1>
-        <p className="v-lead mx-auto mt-6" style={{ maxWidth: '30rem' }}>Click a card for details.</p>
+        <p className="v-h2 mt-5" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.75rem)' }}>2026-2027 BIOBUZZ Roster</p>
+        <p className="v-lead mx-auto mt-4" style={{ maxWidth: '30rem' }}>Click a card for details.</p>
       </BlueField>
 
       <Block>

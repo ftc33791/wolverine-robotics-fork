@@ -43,42 +43,42 @@ export const NAVIGATION = [
 export const DEFAULT_PHOTO = '/data/team/default.svg';
 const BIO_PLACEHOLDER = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
 
-const member = (name, roles, image = DEFAULT_PHOTO) => ({
+const member = (name, roles, image = DEFAULT_PHOTO, yearsInFirst = null, yearsOnTeam = null, grade = null) => ({
   name,
   roles,
   image,
   initials: name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase(),
   bio: BIO_PLACEHOLDER,
-  yearsInFirst: null,
-  yearsOnTeam: null,
-  grade: null,
-  season: '2025–26 Decode',
+  yearsInFirst,
+  yearsOnTeam,
+  grade,
+  season: '2026–27 BIOBUZZ',
 });
 
 export const TEAM = {
   // Team Roster, in this order left to right.
   roster: [
-    member('Dev Gavande', ['Team Captain', 'Founder', 'CAD & Hardware Lead', 'Driver'], '/data/team/Dev.png'),
-    member('Jacob Esparza', ['Hardware'], '/data/team/Jacob.jpeg'),
-    member('Sahejdeep Singh', ['Software Co-Lead', 'Drive Coach'], '/data/team/sahejdeep.jpg'),
-    member('Kalvik Das', ['Hardware'], '/data/team/Kalvik.jpg'),
+    member('Dev Gavande', ['Team Captain', 'Founder', 'CAD & Hardware Lead', 'Driver'], '/data/team/Dev.png', 10, 2, '12th'),
+    member('Jacob Esparza', ['Hardware'], '/data/team/Jacob.jpeg', 2, 2, '12th'),
+    member('Sahejdeep Singh', ['Software Co-Lead', 'Drive Coach'], '/data/team/sahejdeep.jpg', 2, 2, '12th'),
+    member('Kalvik Das', ['Hardware'], '/data/team/Kalvik.jpg', 2, 2, '12th'),
   ],
   // Subsection of Team Roster.
   newMembers: [
-    member('Alexander Kolev', ['Hardware']),
-    member('Dylan Daigrepont', ['Hardware']),
-    member('Zakariah Khaled', ['CAD', 'Hardware']),
+    member('Alexander Kolev', ['Hardware'], DEFAULT_PHOTO, 2, 1, '10th'),
+    member('Dylan Daigrepont', ['Hardware'], DEFAULT_PHOTO, 2, 1, '10th'),
+    member('Zakariah Khaled', ['CAD', 'Hardware'], DEFAULT_PHOTO, 2, 1, '9th'),
     member('Ayush Sharma', ['CAD', 'Hardware']),
-    member('Aarav Agrawal', ['Hardware']),
-    member('Akhil Yallapu', ['Hardware']),
-    member('Mohan Chillara', ['CAD', 'Hardware']),
-    member('Abdullah Khaled', ['Software Co-Lead']),
-    member('Aditya Kothuri', ['Software']),
+    member('Aarav Agrawal', ['Hardware'], DEFAULT_PHOTO, 1, 1, '9th'),
+    member('Akhil Yallapu', ['Hardware'], DEFAULT_PHOTO, 1, 1, '9th'),
+    member('Mohan Chillara', ['CAD', 'Hardware'], DEFAULT_PHOTO, 3, 1, '11th'),
+    member('Abdullah Khaled', ['Software Co-Lead'], DEFAULT_PHOTO, 4, 1, '12th'),
+    member('Aditya Kothuri', ['Software'], DEFAULT_PHOTO, 2, 1, '11th'),
   ],
   // Its own section, same card structure.
   extended: [
-    member('Manveer Tib', ['Hardware'], '/data/team/manveer.jpg'),
-    member('Kaiden Lee', ['Hardware'], '/data/team/kaiden.jpg'),
+    member('Manveer Tib', ['Hardware'], '/data/team/manveer.jpg', 2, 2, '12th'),
+    member('Kaiden Lee', ['Hardware'], '/data/team/kaiden.jpg', 2, 2, '12th'),
   ],
   coaches: [
     {
@@ -86,7 +86,7 @@ export const TEAM = {
       roles: ['Coach'],
       image: '/data/team/ellis.jpg',
       initials: 'E',
-      season: '2025–26 Decode',
+      season: '2026–27 BIOBUZZ',
     },
   ],
   // Mentor section removed from the site 2026-10-02 (no mentors this season).

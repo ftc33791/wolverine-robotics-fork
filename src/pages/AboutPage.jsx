@@ -32,7 +32,7 @@ const AboutPage = ({ onNavigate }) => {
         <p className="v-mono" style={{ opacity: 0.85 }}>WHO WE ARE</p>
         <h1 className="v-h1 mt-6">About us</h1>
         <p className="v-lead mx-auto mt-8" style={{ maxWidth: '38rem' }}>
-          We're Team 33791, a rookie FIRST Tech Challenge team out of Wakeland High School in Frisco, Texas. {STUDENT_COUNT} students. Our goal is pretty simple: show that a first-year team can keep up with the best in high school robotics.
+          We're Team 33791, a 2nd-year FIRST Tech Challenge team out of Wakeland High School in Frisco, Texas. {STUDENT_COUNT} students. Our goal is pretty simple: show that a young team can keep up with the best in high school robotics.
         </p>
       </BlueField>
 
