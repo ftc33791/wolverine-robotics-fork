@@ -1,9 +1,14 @@
 import React from 'react';
 import { Btn, BlueField, Reveal, SectionHead, Block, Card, Photo } from '../components/ui/Kit';
 import { TEAM } from '../data.js';
-import { byTag } from '../photos.js';
 
 const STUDENT_COUNT = TEAM.roster.length + TEAM.newMembers.length + TEAM.extended.length;
+
+const ABOUT_PHOTOS = [
+  { src: '/photos/b-20260110_090600.jpg', alt: 'Scene from a FIRST Tech Challenge event' },
+  { src: '/photos/c-gsp_4628.jpg', alt: 'Team members at a competition' },
+  { src: '/photos/c-gsp_4590.jpg', alt: 'A robot on the competition field' },
+];
 
 const VALUES = [
   { n: '01', cls: 't-cream', title: 'Honest engineering', body: "Write down why you made every design choice, and if nobody can explain it, don't ship it." },
@@ -15,13 +20,12 @@ const VALUES = [
 ];
 
 const STORY = [
-  ['THE BEGINNING', 'The team started in 2025 from nothing. No hand-me-down hardware and no alumni to call. We wanted our first season to produce something great.'],
+  ['THE BEGINNING', 'Founded by Dev Gavande in 2025, the team started from nothing—no hand-me-down hardware and no alumni to call. We wanted our first season to produce something great.'],
   ['THE MACHINE', "MATCHSTICK is the 2025-26 robot. We drew it in CAD, ran stress tests in simulation, and kept changing it through dozens of practice matches. Every bolt, wire run, and motor was picked on purpose. Build clean, build fast, build to win. That's us."],
   ['THE MISSION', "Trophies aren't the only point. A competition is a test: a robot we designed with the clock running, mechanical, software, and strategy all fitting together, and drivers who know every part they touch. FTC is where STEM education stops being abstract."],
 ];
 
 const AboutPage = ({ onNavigate }) => {
-  const photos = [...byTag('team'), ...byTag('build')].slice(0, 3);
   return (
     <div>
       <BlueField hero>
@@ -47,11 +51,9 @@ const AboutPage = ({ onNavigate }) => {
             </Reveal>
           ))}
         </div>
-        {photos.length > 0 && (
-          <div className="v-grid v-grid-3 mt-14">
-            {photos.map((p) => <Card key={p.src}><div className="v-ratio-43"><Photo src={p.src} alt={p.alt} /></div></Card>)}
-          </div>
-        )}
+        <div className="v-grid v-grid-3 mt-14">
+          {ABOUT_PHOTOS.map((p) => <Card key={p.src}><div className="v-ratio-43"><Photo src={p.src} alt={p.alt} /></div></Card>)}
+        </div>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           <Btn onClick={() => onNavigate('team')}>Meet the team</Btn>
           <Btn variant="ghost" onClick={() => onNavigate('robots')}>See the robot</Btn>

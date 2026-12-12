@@ -13,7 +13,6 @@ const INFO = [
 
 const SOCIAL = [
   ['GitHub', 'https://github.com/wolverine-robotics'],
-  ['LinkedIn', 'https://www.linkedin.com/company/wolverine-robotics/'],
   ['Instagram', 'https://www.instagram.com/wolverine_robotics_ftc33791/'],
 ];
 
