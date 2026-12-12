@@ -42,6 +42,7 @@ const HomePage = ({ onNavigate, teamMembers }) => {
   const reel = [...byTag('robot').slice(1, 3), ...byTag('team').slice(0, 2), ...byTag('event').slice(0, 2)];
   const robotPhoto = byTag('robot')[0];
   const n = allStudents(teamMembers);
+  const featured = teamMembers.roster.slice(0, 6);
 
   const tiles = [
     { cls: 't-cream', label: 'THE ROBOT', num: '01', title: 'MATCHSTICK, our first robot.', link: 'Meet it', to: 'robots' },
@@ -142,7 +143,7 @@ const HomePage = ({ onNavigate, teamMembers }) => {
       <Block>
         <SectionHead eyebrow="OUR STUDENTS" title="The pack" />
         <div className="v-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
-          {teamMembers.roster.slice(0, 6).map((m, i) => (
+          {featured.map((m, i) => (
             <Reveal key={m.name} delay={i * 50}>
               <button className="block w-full" onClick={() => onNavigate('team')}>
                 <div className="v-ratio-sq rounded-xl"><MemberPhoto member={m} /></div>
@@ -152,7 +153,7 @@ const HomePage = ({ onNavigate, teamMembers }) => {
             </Reveal>
           ))}
         </div>
-        <p className="v-mono v-dim mt-10">+{n - 6} more students</p>
+        <p className="v-mono v-dim mt-10">+{n - featured.length} more students</p>
         <div className="mt-4"><Btn variant="ghost" onClick={() => onNavigate('team')}>Full roster →</Btn></div>
       </Block>
 

@@ -59,31 +59,26 @@ export const TEAM = {
   // Team Roster, in this order left to right.
   roster: [
     member('Dev Gavande', ['Team Captain', 'Founder', 'CAD & Hardware Lead', 'Driver'], '/data/team/Dev.png'),
-    member('Sahejdeep Singh', ['Software Co-Lead', 'Drive Coach'], '/data/team/sahejdeep.jpg'),
-    member('Sripaadh Jayashree Kuppusamy', ['Software'], '/data/team/sripadh.jpg'),
     member('Jacob Esparza', ['Hardware'], '/data/team/Jacob.jpeg'),
-    member('Jivansh Pandya', ['Hardware', 'CAD'], '/data/team/Jivansh.jpg'),
-    member('Manveer Tib', ['Hardware'], '/data/team/manveer.jpg'),
+    member('Sahejdeep Singh', ['Software Co-Lead', 'Drive Coach'], '/data/team/sahejdeep.jpg'),
     member('Kalvik Das', ['Hardware'], '/data/team/Kalvik.jpg'),
-    member('Kaiden Lee', ['Hardware'], '/data/team/kaiden.jpg'),
   ],
   // Subsection of Team Roster.
   newMembers: [
+    member('Alexander Kolev', ['Hardware']),
+    member('Dylan Daigrepont', ['Hardware']),
+    member('Zakariah Khaled', ['CAD', 'Hardware']),
+    member('Ayush Sharma', ['CAD', 'Hardware']),
+    member('Aarav Agrawal', ['Hardware']),
+    member('Akhil Yallapu', ['Hardware']),
     member('Mohan Chillara', ['CAD', 'Hardware']),
     member('Abdullah Khaled', ['Software Co-Lead']),
-    member('Zakariah Khaled', ['CAD', 'Hardware']),
-    member('Alexander Kolev', ['Hardware']),
-    member('Ayush Sharma', ['CAD', 'Hardware']),
     member('Aditya Kothuri', ['Software']),
-    member('Dylan Daigrepont', ['Hardware']),
   ],
   // Its own section, same card structure.
   extended: [
-    member('Pratham Erramilli', ['Hardware'], '/data/team/pratham.jpg'),
-    member('Kavyashree Santosh', ['Software']),
-    member('Aarav Agrawal', ['Hardware']),
-    member('Akhil Yallapu', ['Hardware']),
-    member('Sanvi Gupta', ['Hardware', 'Software']),
+    member('Manveer Tib', ['Hardware'], '/data/team/manveer.jpg'),
+    member('Kaiden Lee', ['Hardware'], '/data/team/kaiden.jpg'),
   ],
   coaches: [
     {
@@ -299,7 +294,7 @@ export const ROBOTS = [
 // ─────────────────────────────────────────────────────────────────────────────
 export const HOME_HIGHLIGHTS = {
   statBar: [
-    { num: 20, suffix: '', label: 'TEAM MEMBERS' },
+    { num: 15, suffix: '', label: 'TEAM MEMBERS' },
     { num: 28, suffix: ' LBS', label: 'ROBOT WEIGHT' },
     { num: 0.95, suffix: 'S', label: '3-SHOT BURST', decimals: 2 },
     { num: 2, suffix: 'X', label: 'CONTROL AWARD' },
