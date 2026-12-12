@@ -1,34 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Btn, BlueField, Reveal, SectionHead, Block, Card, Photo } from '../components/ui/Kit';
 import { HOME_HIGHLIGHTS } from '../data.js';
 import { byTag } from '../photos.js';
 
 const allStudents = (t) => t.roster.length + t.newMembers.length + t.extended.length;
-
-const Counter = ({ target, suffix = '', duration = 1600, decimals = 0 }) => {
-  const [val, setVal] = useState(decimals > 0 ? (0).toFixed(decimals) : '0');
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const obs = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      obs.disconnect();
-      let start = null;
-      const tick = (ts) => {
-        if (!start) start = ts;
-        const p = Math.min((ts - start) / duration, 1);
-        const cur = (1 - Math.pow(1 - p, 3)) * target;
-        setVal(decimals > 0 ? cur.toFixed(decimals) : String(Math.floor(cur)));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, { threshold: 0.5 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [target, duration, decimals]);
-  return <span ref={ref}>{val}{suffix}</span>;
-};
 
 const MemberPhoto = ({ member }) => {
   const [err, setErr] = useState(false);
@@ -43,10 +18,10 @@ const HomePage = ({ onNavigate, teamMembers }) => {
   const featured = teamMembers.roster.filter((m) => m.name !== 'Kalvik Das').slice(0, 6);
 
   const tiles = [
-    { cls: 't-cream', label: 'OUR ROBOTS', num: '01', title: 'Built for competition.', link: 'Meet our robots', to: 'robots' },
-    { cls: 't-blue', label: 'THE TEAM', num: '02', title: `${n} students, one pack.`, link: 'Meet the pack', to: 'team' },
-    { cls: 't-peach', label: 'SPONSORS', num: '03', title: 'Help us compete this season.', link: 'Become a sponsor', to: 'sponsors' },
-    { cls: 't-yellow', label: 'CONTACT', num: '04', title: 'Questions? Send us an email.', link: 'Get in touch', to: 'contact' },
+    { cls: 't-cream', label: 'OUR ROBOTS', num: '01', title: 'Built for competition.', link: 'Meet our robots', to: 'robots', image: '/photos/c-gsp_4345.jpg', alt: 'Wolverine Robotics robot 33791 on the field' },
+    { cls: 't-blue', label: 'THE TEAM', num: '02', title: `${n} students, one pack.`, link: 'Meet the pack', to: 'team', image: '/data/team-pack.jpg', alt: 'Wolverine Robotics team members at competition' },
+    { cls: 't-peach', label: 'SPONSORS', num: '03', title: 'Help us compete this season.', link: 'Become a sponsor', to: 'sponsors', image: '/data/logo.svg', alt: 'Wolverine Robotics logo', logo: true },
+    { cls: 't-yellow', label: 'CONTACT', num: '04', title: 'Questions? Send us an email.', link: 'Get in touch', to: 'contact', image: '/data/logo.svg', alt: 'Wolverine Robotics logo', logo: true },
   ];
 
   return (
@@ -68,6 +43,9 @@ const HomePage = ({ onNavigate, teamMembers }) => {
           {tiles.map((t) => (
             <button key={t.num} className={`v-tile ${t.cls}`} onClick={() => onNavigate(t.to)}>
               <span className="top v-mono"><span>{t.label}</span><span>{t.num}</span></span>
+              <span className="my-4 block w-full overflow-hidden rounded-lg border" style={{ aspectRatio: '4 / 3', borderColor: 'var(--rule)', ...(t.logo ? { background: '#ffffff', padding: '0.5rem' } : {}) }}>
+                <img src={t.image} alt={t.alt} loading="lazy" className={t.logo ? 'h-full w-full object-contain' : 'h-full w-full object-cover'} />
+              </span>
               <span>
                 <span className="v-h3 block">{t.title}</span>
                 <span className="link block">{t.link} →</span>
@@ -76,17 +54,6 @@ const HomePage = ({ onNavigate, teamMembers }) => {
           ))}
         </div>
       </Block>
-
-      <section className="border-y" style={{ borderColor: 'var(--rule)' }}>
-        <div className="wrap grid grid-cols-2 gap-8 py-12 md:grid-cols-4">
-          {HOME_HIGHLIGHTS.statBar.map((s, i) => (
-            <Reveal key={s.label} delay={i * 60}>
-              <p className="v-stat"><Counter target={s.num} suffix={s.suffix} decimals={s.decimals ?? 0} /></p>
-              <p className="v-mono v-dim mt-2">{s.label}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
 
       <Block>
         <SectionHead

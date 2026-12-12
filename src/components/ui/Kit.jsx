@@ -39,7 +39,7 @@ export const Btn = ({ children, onClick, href, variant = 'primary', className = 
 
 /** Blue blueprint band. Hero when `hero` is set. */
 export const BlueField = ({ children, hero = false, className = '' }) => (
-  <section className={`bp-field ${className}`} style={hero ? { paddingTop: 'clamp(7rem, 16vw, 10rem)', paddingBottom: 'clamp(4rem, 9vw, 7rem)' } : { padding: 'clamp(4rem, 8vw, 6rem) 0' }}>
+  <section className={`bp-field ${className}`} style={hero ? { paddingTop: 'clamp(6.5rem, 14vw, 9rem)', paddingBottom: 'clamp(3rem, 6.5vw, 5rem)' } : { padding: 'clamp(3rem, 6vw, 4.5rem) 0' }}>
     <div className="bp-content wrap">{children}</div>
   </section>
 );
