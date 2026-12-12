@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Btn, BlueField, Reveal, SectionHead, Block, Card, Photo, CadSlot } from '../components/ui/Kit';
-import { HOME_HIGHLIGHTS, ROBOTS } from '../data.js';
+import { Btn, BlueField, Reveal, SectionHead, Block, Card, Photo } from '../components/ui/Kit';
+import { HOME_HIGHLIGHTS } from '../data.js';
 import { byTag } from '../photos.js';
 
 const allStudents = (t) => t.roster.length + t.newMembers.length + t.extended.length;
@@ -38,14 +38,12 @@ const MemberPhoto = ({ member }) => {
 };
 
 const HomePage = ({ onNavigate, teamMembers }) => {
-  const robot = ROBOTS[0];
-  const reel = [...byTag('robot').slice(1, 3), ...byTag('team').slice(0, 2), ...byTag('event').slice(0, 2)];
   const robotPhoto = byTag('robot')[0];
   const n = allStudents(teamMembers);
-  const featured = teamMembers.roster.slice(0, 6);
+  const featured = teamMembers.roster.filter((m) => m.name !== 'Kalvik Das').slice(0, 6);
 
   const tiles = [
-    { cls: 't-cream', label: 'THE ROBOT', num: '01', title: 'MATCHSTICK, our first robot.', link: 'Meet it', to: 'robots' },
+    { cls: 't-cream', label: 'OUR ROBOTS', num: '01', title: 'Built for competition.', link: 'Meet our robots', to: 'robots' },
     { cls: 't-blue', label: 'THE TEAM', num: '02', title: `${n} students, one pack.`, link: 'Meet the pack', to: 'team' },
     { cls: 't-peach', label: 'SPONSORS', num: '03', title: 'Help us compete this season.', link: 'Become a sponsor', to: 'sponsors' },
     { cls: 't-yellow', label: 'CONTACT', num: '04', title: 'Questions? Send us an email.', link: 'Get in touch', to: 'contact' },
@@ -54,13 +52,13 @@ const HomePage = ({ onNavigate, teamMembers }) => {
   return (
     <div>
       <BlueField hero>
-        <Reveal><p className="v-mono" style={{ opacity: 0.85 }}>FTC TEAM 33791 · SEASON 2025-26</p></Reveal>
+        <Reveal><p className="v-mono" style={{ opacity: 0.85 }}>FTC TEAM 33791 · SEASON 2026-27</p></Reveal>
         <h1 className="v-h1 mt-6" style={{ animation: 'fade-up 0.9s 0.1s var(--ease-out-expo) both' }}>Wolverine<br />Robotics</h1>
         <p className="v-lead mx-auto mt-8" style={{ maxWidth: '34rem', animation: 'fade-up 0.9s 0.25s var(--ease-out-expo) both' }}>
-          A first-year FIRST Tech Challenge team from Wakeland High School in Frisco, Texas.
+          A second-year FIRST Tech Challenge team from Wakeland High School in Frisco, Texas.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3" style={{ animation: 'fade-up 0.9s 0.4s var(--ease-out-expo) both' }}>
-          <Btn variant="onBlue" onClick={() => onNavigate('robots')}>Meet MATCHSTICK</Btn>
+          <Btn variant="onBlue" onClick={() => onNavigate('robots')}>Meet our robots</Btn>
           <Btn variant="line" onClick={() => onNavigate('team')}>The pack</Btn>
         </div>
       </BlueField>
@@ -90,47 +88,18 @@ const HomePage = ({ onNavigate, teamMembers }) => {
         </div>
       </section>
 
-      {reel.length > 0 && (
-        <Block>
-          <SectionHead eyebrow="ON THE FIELD AND IN THE SHOP" title="The season in photos" />
-          <div className="v-grid v-grid-3">
-            {reel.map((p, i) => (
-              <Reveal key={p.src} delay={i * 50}><Card><div className="v-ratio-43"><Photo src={p.src} alt={p.alt} /></div></Card></Reveal>
-            ))}
-          </div>
-          <div className="mt-10"><Btn variant="ghost" onClick={() => onNavigate('gallery')}>Full gallery →</Btn></div>
-        </Block>
-      )}
-
       <Block>
         <SectionHead
-          eyebrow="2025-26 SEASON · DECODE CHALLENGE"
-          title="MATCHSTICK"
-          intro="MATCHSTICK is our first robot. It has a mecanum drivetrain, PedroPathing for autonomous, and an RPM lookup table that brings a scoring cycle down to 3.8 seconds."
+          eyebrow="ENGINEERING · FTC 33791"
+          title="Our robots"
+          intro="From custom CAD and drivetrain fabrication to autonomous pathing and vision tracking, we design, build, and program every robot in-house."
         />
-        <div className="mx-auto max-w-3xl">
-          {robotPhoto ? <Card><div className="v-ratio-43"><Photo src={robotPhoto.src} alt={robotPhoto.alt} /></div></Card> : null}
-          <div className={robotPhoto ? 'mt-5' : ''}><CadSlot /></div>
-        </div>
-        <div className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2">
-          {HOME_HIGHLIGHTS.spotlightSpecs.map(([l, v]) => <span key={l} className="v-chip">{l} · {v}</span>)}
-        </div>
-        <div className="mt-10"><Btn onClick={() => onNavigate('robots')}>Full breakdown →</Btn></div>
-      </Block>
-
-      <Block className="" >
-        <SectionHead eyebrow="ENGINEERING BREAKDOWN" title="Subsystems" intro="The four subsystems that make up MATCHSTICK." />
-        <div className="v-grid v-grid-4">
-          {robot.subsystems.map((s, i) => (
-            <Reveal key={s.name} delay={i * 60}>
-              <Card className="h-full"><div className="body !pt-6">
-                <p className="text-2xl" style={{ color: 'var(--accent)' }}>{s.icon}</p>
-                <p className="v-mono mt-3">{s.name}</p>
-                <p className="v-body mt-3" style={{ fontSize: '.95rem' }}>{s.brief}</p>
-              </div></Card>
-            </Reveal>
-          ))}
-        </div>
+        {robotPhoto && (
+          <div className="mx-auto max-w-3xl">
+            <Card><div className="v-ratio-43"><Photo src={robotPhoto.src} alt={robotPhoto.alt} /></div></Card>
+          </div>
+        )}
+        <div className="mt-10"><Btn onClick={() => onNavigate('robots')}>Explore our robots →</Btn></div>
       </Block>
 
       <Block narrow>
